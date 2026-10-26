@@ -71,13 +71,22 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid rgba(
 .f-b.run::before{animation:fshade2 .3s cubic-bezier(.4,0,.55,1) forwards}
 @keyframes fdown{from{transform:rotateX(0)}to{transform:rotateX(-180deg)}}
 @keyframes fup{from{transform:rotateX(180deg)}to{transform:rotateX(0)}}
-@keyframes fshade{from{opacity:0}to{opacity:.34}}
-@keyframes fshade2{from{opacity:.34}to{opacity:0}}
+@keyframes fshade{0%{opacity:0}35%{opacity:.09}65%{opacity:.26}100%{opacity:.34}}
+@keyframes fshade2{0%{opacity:.34}35%{opacity:.26}65%{opacity:.09}100%{opacity:0}}
 .dg.fast .f-f.run{animation-duration:.12s}
 .dg.fast .f-b.run{animation-duration:.12s}
 .dg.fast .f-f.run::before{animation-duration:.12s}
 .dg.fast .f-b.run::before{animation-duration:.12s}
 .card.snap .seam::after{box-shadow:0 0 10px rgba(250,247,241,.5)}
+.card:has(.f-f.run) .seam::after,.card:has(.f-b.run) .seam::after{animation:edgeflash .3s cubic-bezier(.4,.08,.55,.98) both}
+@keyframes edgeflash{0%{opacity:.22}42%{opacity:1}58%{opacity:1}100%{opacity:.22}}
+.h-b::before{content:"";position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(180deg,rgba(0,0,0,.6),rgba(0,0,0,.26) 48%,transparent);opacity:0;pointer-events:none;z-index:3}
+.card:has(.f-f.run) .h-b::before{animation:castsw .3s cubic-bezier(.4,.08,.55,.98) both}
+@keyframes castsw{0%{opacity:0}30%{opacity:.5}55%{opacity:.2}82%{opacity:0}100%{opacity:0}}
+.h-t::before{content:"";position:absolute;left:0;right:0;top:0;height:2.5px;background:linear-gradient(180deg,rgba(255,246,230,.09),rgba(0,0,0,.35));z-index:5;pointer-events:none}
+.card.snap{animation:slap .07s ease-out both}
+@keyframes slap{0%{transform:none}45%{transform:translateY(.6px)}100%{transform:none}}
+@media (prefers-reduced-motion: reduce){.card.snap{animation:none}}
 @media (prefers-reduced-motion: reduce){.f-f,.f-b{display:none!important}}
 .ampm{position:absolute;top:calc(var(--ch)*.07);left:calc(var(--ch)*.055);z-index:7;font-size:calc(var(--ch)*.072);font-weight:700;letter-spacing:.08em;color:rgba(236,232,226,.5);font-variant-numeric:tabular-nums}
 .datebar{margin-top:clamp(26px,5vh,54px);font-size:13.5px;letter-spacing:.26em;text-indent:.26em;color:rgba(236,232,226,.45);font-variant-numeric:tabular-nums}
