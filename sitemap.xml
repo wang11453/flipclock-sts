@@ -27,7 +27,67 @@
   </url>
   <url>
     <loc>https://flipclock.sts.jx.cn/guide.html</loc>
-    <lastmod>2026-10-25</lastmod>
+    <lastmod>2026-10-26</lastmod>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/obs-flip-clock.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/fullscreen-flip-clock.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/no-login-flip-clock.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/offline-flip-clock.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/flip-clock-vs-fliqlo.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/flip-clock-tablet.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/classroom-countdown.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/keep-screen-awake.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/flip-clock-sound.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/time-format-12-24.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/pomodoro-25.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://flipclock.sts.jx.cn/big-countdown-projector.html</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.5</priority>
   </url>
 </urlset>
