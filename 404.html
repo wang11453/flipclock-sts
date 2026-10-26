@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#050505">
+    <title>404 - 页面不存在 | Flip 一刻</title>
+    <link rel="icon" href="https://sts.jx.cn/static/bg/logo.webp">
+    <link rel="preconnect" href="https://fonts.googleapis.cn">
+    <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
+    <link href="https://fonts.googleapis.cn/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+    min-height: 100vh;
+    background: #050505;
+    color: #fafafa;
+    font-family: Poppins, 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+::selection { background: rgba(255,255,255,0.9); color: #050505; }
+:focus-visible { outline: 2px solid rgba(255,255,255,0.7); outline-offset: 3px; }
+.glow { position: absolute; width: 560px; max-width: 90vw; height: 360px; border-radius: 9999px; background: radial-gradient(closest-side, rgba(255,255,255,0.09), transparent 70%); pointer-events: none; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.rise { animation: rise 0.7s cubic-bezier(0.22,1,0.36,1) both; }
+.rise-1 { animation-delay: 0.08s; }
+.rise-2 { animation-delay: 0.16s; }
+.rise-3 { animation-delay: 0.24s; }
+.content { position: relative; text-align: center; padding: 40px 24px; max-width: 600px; }
+.piko { width: 120px; height: 120px; display: block; margin: 0 auto 14px; }
+.error-code { font-size: clamp(6rem, 18vw, 9rem); font-weight: 500; letter-spacing: -0.04em; line-height: 1; color: rgba(255,255,255,0.92); }
+.error-sub { margin-top: 6px; font-size: 14px; font-weight: 300; letter-spacing: 0.5em; text-indent: 0.5em; color: rgba(255,255,255,0.35); text-transform: uppercase; }
+.divider { width: 48px; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.25); margin: 30px auto 0; }
+.error-desc { margin-top: 26px; font-size: 14.5px; font-weight: 300; color: rgba(255,255,255,0.5); line-height: 2; }
+.error-title { margin-top: 24px; font-size: 21px; font-weight: 500; color: #fff; letter-spacing: 0.02em; }
+.btn-group { display: flex; gap: 12px; justify-content: center; margin-top: 38px; flex-wrap: wrap; }
+.btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 26px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 500; font-family: inherit;
+    text-decoration: none; cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.btn svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.btn-primary { background: #fff; color: #050505; border: 1px solid #fff; }
+.btn-primary:hover { background: rgba(255,255,255,0.88); transform: scale(1.03); }
+.btn-secondary { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.16); }
+.btn-secondary:hover { color: #fff; border-color: rgba(255,255,255,0.45); background: rgba(255,255,255,0.06); }
+@media (max-width: 480px) {
+    .error-code { font-size: 5.5rem; }
+    .btn-group { flex-direction: column; align-items: center; }
+    .btn { width: 220px; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .rise, .rise-1, .rise-2, .rise-3 { animation: none; }
+}
+    </style>
+</head>
+<body>
+    <div class="glow" aria-hidden="true"></div>
+    <div class="content">
+        <img class="piko" src="https://sts.jx.cn/static/piko/piko-flat.webp" alt="piko" width="120" height="120" decoding="async">
+        <div class="error-code rise rise-1">404</div>
+        <div class="error-sub rise rise-1">NOT FOUND</div>
+        <div class="divider rise rise-2"></div>
+        <p class="error-title rise rise-2">这一格还空着</p>
+        <p class="error-desc rise rise-2">你要找的页面没有种在这里<br>可能种子撒错了，也可能它还没发芽</p>
+        <div class="btn-group rise rise-3">
+            <a href="/" class="btn btn-primary"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> 返回首页</a>
+            <a href="javascript:history.back()" class="btn btn-secondary">← 返回上页</a>
+        </div>
+    </div>
+    <script>
+        (function() {
+            var a = new Audio('/static/error/error_4xx.mp3');
+            a.preload = 'auto';
+            a.addEventListener('canplaythrough', function() { a.play().catch(function(){}); }, { once: true });
+        })();
+    </script>
+    <script>
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { var p = document.querySelector('img.piko'); if (p) p.src = 'https://sts.jx.cn/static/piko/piko-flat-still.webp'; }
+    </script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://flipclock.sts.jx.cn/sitemap.xml
