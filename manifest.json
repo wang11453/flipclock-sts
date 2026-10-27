@@ -1,0 +1,13 @@
+{
+  "name": "Flip 一刻",
+  "short_name": "Flip一刻",
+  "description": "浏览器里的翻页时钟：时钟、秒表、倒计时、番茄钟，全部本地运行。",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0a09",
+  "theme_color": "#0b0a09",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

@@ -21,8 +21,10 @@
 <meta name="twitter:description" content="暗色沉浸翻页时钟：时钟、秒表、倒计时三合一，真实翻页动效，支持 24h 与 12h 制、计次列表与分钟预设，空格键启停。">
 <meta name="twitter:image" content="https://flipclock.sts.jx.cn/og-clock.png">
 <link rel="icon" href="https://sts.jx.cn/static/bg/logo.webp">
-<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Bebas+Neue&display=swap">
+<link rel="preload" href="/static/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;src:url(/static/fonts/bebas.woff2) format('woff2');font-display:swap}
+
 :root{
 --bg:#0b0a09;
 --ink:#ece8e2;

@@ -7,9 +7,6 @@
     <meta name="theme-color" content="#050505">
     <title>404 - 页面不存在 | Flip 一刻</title>
     <link rel="icon" href="https://sts.jx.cn/static/bg/logo.webp">
-    <link rel="preconnect" href="https://fonts.googleapis.cn">
-    <link rel="preconnect" href="https://fonts.gstatic.cn" crossorigin>
-    <link href="https://fonts.googleapis.cn/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { color-scheme: dark; }
@@ -63,7 +60,7 @@ body {
 <body>
     <div class="glow" aria-hidden="true"></div>
     <div class="content">
-        <img class="piko" src="https://sts.jx.cn/static/piko/piko-flat.webp" alt="piko" width="120" height="120" decoding="async">
+        <img class="piko" src="/static/piko/piko-flat.webp" alt="piko" width="120" height="120" decoding="async">
         <div class="error-code rise rise-1">404</div>
         <div class="error-sub rise rise-1">NOT FOUND</div>
         <div class="divider rise rise-2"></div>
@@ -82,7 +79,7 @@ body {
         })();
     </script>
     <script>
-        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { var p = document.querySelector('img.piko'); if (p) p.src = 'https://sts.jx.cn/static/piko/piko-flat-still.webp'; }
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) { var p = document.querySelector('img.piko'); if (p) p.src = '/static/piko/piko-flat-still.webp'; }
     </script>
 </body>
 </html>

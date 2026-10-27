@@ -23,8 +23,10 @@
 <meta name="twitter:description" content="Flip 一刻，浏览器里的免费在线翻页时钟：机械翻页动效，落板有重量，走时不出网，内置秒表与倒计时。专注、学习、办公都能用，无需下载，打开即用。">
 <meta name="twitter:image" content="https://flipclock.sts.jx.cn/og-index.png">
 <link rel="icon" href="https://sts.jx.cn/static/bg/logo.webp">
-<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Bebas+Neue&display=swap">
+<link rel="preload" href="/static/fonts/bebas.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;src:url(/static/fonts/bebas.woff2) format('woff2');font-display:swap}
+
 :root{
 --bg:#0b0a09;
 --ink:#ece8e2;
@@ -192,7 +194,7 @@ main{padding:84px 16px 80px}
 <p class="more"><a href="clock.html">打开全屏翻页时钟<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></p>
 </div>
 </section>
-<footer class="ftr"><span>sts.jx.cn 出品</span><nav><a href="clock.html">全屏时钟</a><a href="stopwatch.html">秒表</a><a href="countdown.html">倒计时</a><a href="pomodoro.html">番茄钟</a><a href="guide.html">指南</a></nav></footer>
+<footer class="ftr"><span>sts.jx.cn 出品</span><nav><a href="clock.html">全屏时钟</a><a href="stopwatch.html">秒表</a><a href="countdown.html">倒计时</a><a href="pomodoro.html">番茄钟</a><a href="guide.html">指南</a><a href="changelog.html">更新</a></nav></footer>
 <script>
 (function(){
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
