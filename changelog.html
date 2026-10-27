@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0a09">
+<title>更新日志 - Flip 一刻翻页时钟</title>
+<meta name="description" content="Flip 一刻翻页时钟的更新记录：新页面、引擎改进与新功能，按时间倒序排列。">
+<link rel="canonical" href="https://flipclock.sts.jx.cn/changelog.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Flip 一刻">
+<meta property="og:title" content="更新日志 - Flip 一刻翻页时钟">
+<meta property="og:description" content="Flip 一刻翻页时钟的更新记录：新页面、引擎改进与新功能，按时间倒序排列。">
+<meta property="og:url" content="https://flipclock.sts.jx.cn/changelog.html">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" href="https://sts.jx.cn/static/bg/logo.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.cn/css2?family=Bebas+Neue&display=swap">
+<style>
+:root{
+--bg:#0b0a09;
+--ink:#ece8e2;
+--hair:rgba(236,232,226,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{height:100%}
+body{min-height:100%;background:var(--bg);color:var(--ink);font-family:-apple-system,'Helvetica Neue','Segoe UI','PingFang SC','HarmonyOS Sans SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased;position:relative;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(58% 46% at 50% 6%,rgba(255,243,224,.075),transparent 72%);pointer-events:none;z-index:0}
+body::after{content:"";position:fixed;inset:0;background:radial-gradient(130% 130% at 50% 44%,transparent 50%,rgba(4,3,2,.6) 100%);pointer-events:none;z-index:0}
+.grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.4'/%3E%3C/svg%3E")}
+a:focus-visible{outline:2px solid rgba(236,232,226,.6);outline-offset:3px;border-radius:2px}
+.back{position:fixed;top:18px;left:20px;z-index:20;font-size:13px;color:rgba(236,232,226,.45);text-decoration:none;padding-bottom:3px;border-bottom:1px solid transparent;transition:color .25s,border-color .25s}
+.back:hover{color:var(--ink);border-bottom-color:rgba(236,232,226,.55)}
+.hero{position:relative;z-index:2;padding:120px 20px 30px;max-width:660px;margin:0 auto;width:100%}
+.hero h1{font-size:clamp(30px,4.6vw,44px);font-weight:900;letter-spacing:.05em;line-height:1.2}
+.hero .sub{margin-top:18px;font-size:15.5px;line-height:1.85;color:rgba(236,232,226,.6)}
+.wrap{position:relative;z-index:2;max-width:660px;margin:0 auto;width:100%;padding:0 20px 100px}
+.log{border-left:1px solid var(--hair);padding:0 0 10px 28px;position:relative}
+.log::before{content:"";position:absolute;left:-3.5px;top:6px;width:6px;height:6px;border-radius:50%;background:rgba(236,232,226,.4)}
+.log + .log{margin-top:44px}
+.log time{font-family:'Bebas Neue','Helvetica Neue',Arial,sans-serif;font-size:22px;letter-spacing:.06em;color:rgba(236,232,226,.45);font-variant-numeric:tabular-nums}
+.log h2{margin-top:8px;font-size:17px;font-weight:650;color:var(--ink)}
+.log ul{margin:12px 0 0;list-style:none}
+.log li{position:relative;padding:5px 0 5px 18px;font-size:14px;line-height:1.85;color:rgba(236,232,226,.6)}
+.log li::before{content:"";position:absolute;left:2px;top:15px;width:6px;height:1px;background:rgba(236,232,226,.3)}
+.log a{color:rgba(236,232,226,.85);text-decoration:none;padding-bottom:2px;border-bottom:1px solid rgba(236,232,226,.3);transition:border-color .25s,color .25s}
+.log a:hover{color:var(--ink);border-bottom-color:var(--ink)}
+.ftr{position:relative;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,4vw,46px) 26px;border-top:1px solid var(--hair);font-size:12px;letter-spacing:.06em;color:rgba(236,232,226,.48)}
+.ftr nav{display:flex;gap:20px;flex-wrap:wrap;justify-content:flex-end}
+.ftr a{color:rgba(236,232,226,.55);text-decoration:none;transition:color .25s}
+.ftr a:hover{color:var(--ink)}
+@media (max-width:640px){
+.hero{padding-top:96px}
+.ftr{flex-direction:column;gap:10px}
+.ftr nav{justify-content:center;gap:14px}
+}
+@media (prefers-reduced-motion: reduce){.back{transition:none}.ftr a{transition:none}.log a{transition:none}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"更新日志","url":"https://flipclock.sts.jx.cn/changelog.html","inLanguage":"zh-CN","description":"Flip 一刻翻页时钟的更新记录：新页面、引擎改进与新功能，按时间倒序排列。","isPartOf":{"@type":"WebSite","name":"Flip 一刻","url":"https://flipclock.sts.jx.cn/"}}
+</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="back" href="index.html">← 首页</a>
+<header class="hero">
+<h1>更新日志</h1>
+<p class="sub">Flip 一刻的每一次变化都记在这里：新页面、引擎的手感改进、新功能。按时间倒序，最新在最上。</p>
+</header>
+<main class="wrap">
+<article class="log">
+<time>2026-10-26</time>
+<h2>品牌定名 Flip 一刻，十二张专题页上线</h2>
+<ul>
+<li>产品定名「Flip 一刻」，全站六页换牌，标题与描述统一品牌口径</li>
+<li>OBS 挂钟、全屏、免登录、离线、Fliqlo 对比、平板安置、教室大屏、屏幕常亮、翻页声、12/24 制、番茄钟、投影倒计时——十二张分场景专题页上线</li>
+<li>404 页换上品牌样式，主站彩蛋吉祥物客串</li>
+</ul>
+</article>
+<article class="log">
+<time>2026-10-25</time>
+<h2>翻页引擎同步修复</h2>
+<ul>
+<li>修复上下两半翻页不同步的三层问题：相位差、双曲线、过缝次序倒置，现在两半同曲线同时起落，过缝零间隙</li>
+<li>翻页中途加入纸边闪光、落板投影与卡堆边缘，质感从贴图走向实体</li>
+<li>级联快翻连拍更紧凑，落位微震只在级联收尾出现</li>
+</ul>
+</article>
+<article class="log">
+<time>2026-10-25</time>
+<h2>站点上线：六页工具集群</h2>
+<ul>
+<li><a href="clock.html">全屏时钟</a>、<a href="stopwatch.html">秒表</a>、<a href="countdown.html">倒计时</a>、<a href="pomodoro.html">番茄钟</a>与<a href="guide.html">使用指南</a>一次到位，翻页引擎手写、零依赖</li>
+<li>全屏自动防息屏，翻页机械声默认关闭可选开，番茄钟专注/休息自动轮转</li>
+<li>全站本地运行：不校时不联网不上报，断网照常走</li>
+</ul>
+</article>
+</main>
+<footer class="ftr"><span>sts.jx.cn 出品</span><nav><a href="index.html">首页</a><a href="guide.html">使用指南</a><a href="clock.html">全屏时钟</a></nav></footer>
+</body>
+</html>
