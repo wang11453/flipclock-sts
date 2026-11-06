@@ -264,7 +264,7 @@ var cdH=document.getElementById('cdH');
 var cdM=document.getElementById('cdM');
 var cdS=document.getElementById('cdS');
 var units=['dH1','dH2','dM1','dM2','dS1','dS2'].map(function(i){return document.getElementById(i);});
-var WD=['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+var WD=window.__stsEN?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
 function pad(n){return (n<10?'0':'')+n;}
 function put(el,v){el.style.setProperty('--d','"'+v+'"');}
 function halves(u){return u.querySelectorAll('.h-t,.h-b');}
@@ -380,7 +380,7 @@ var dt=new Date();
 var h=dt.getHours();
 if(h24){ampm.hidden=true;}
 else{ampm.textContent=h<12?'AM':'PM';h=h%12||12;ampm.hidden=false;}
-datebar.textContent=dt.getFullYear()+'年'+(dt.getMonth()+1)+'月'+dt.getDate()+'日 '+WD[dt.getDay()];
+datebar.textContent=window.__stsEN?(WD[dt.getDay()]+', '+(dt.getMonth()+1)+'/'+dt.getDate()+'/'+dt.getFullYear()):(dt.getFullYear()+'年'+(dt.getMonth()+1)+'月'+dt.getDate()+'日 '+WD[dt.getDay()]);
 render(h,dt.getMinutes(),dt.getSeconds(),true);
 }else if(mode==='sw'){
 var f=parts(Math.floor(swMs()/1000));
