@@ -52,30 +52,31 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid rgba(
 .clockrow{position:relative;display:flex;gap:var(--gap)}
 .clockrow::after{content:"";position:absolute;left:4%;right:4%;bottom:calc(var(--ch)*-.18);height:calc(var(--ch)*.15);background:radial-gradient(50% 100% at 50% 50%,rgba(0,0,0,.68),transparent 72%);filter:blur(10px);z-index:-1}
 .card{position:relative;display:flex;width:calc(var(--cw)*2);height:var(--ch);border-radius:var(--rad);overflow:hidden;box-shadow:0 2px 5px rgba(0,0,0,.5),0 calc(var(--ch)*.2) calc(var(--ch)*.42) rgba(0,0,0,.55),inset 0 1px 0 rgba(255,246,230,.06),inset 0 -1px 0 rgba(0,0,0,.55)}
-.card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2e2b28 0%,#201d1b 38%,#0c0b0a 49.5%,#0c0b0a 50.5%,#1b1815 56%,#100e0c 100%)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#26231f 0%,#211f1b 40%,#0d0c0b 49.5%,#0d0c0b 50.5%,#171512 60%,#12100e 100%)}
 .card::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 3.2%);height:6.4%;background:linear-gradient(180deg,rgba(0,0,0,.3),rgba(0,0,0,.7) 48%,rgba(0,0,0,.7) 52%,rgba(0,0,0,.28));z-index:1;pointer-events:none}
 .seam{position:absolute;left:0;right:0;top:calc(50% - 2px);height:4px;background:#040403;z-index:6}
 .seam::after{content:"";position:absolute;left:0;right:0;top:calc(50% - 1px);height:1px;background:rgba(236,232,226,.3);box-shadow:0 0 7px rgba(236,232,226,.16)}
-.dg{position:relative;width:50%;height:100%;perspective:calc(var(--ch)*1.6)}
+.dg{position:relative;width:50%;height:100%;perspective:calc(var(--ch)*1.25)}
+.dg+.dg{border-left:1px solid rgba(0,0,0,.52);box-shadow:inset 1px 0 0 rgba(255,246,230,.035)}
 .dg span{position:absolute;left:0;width:100%;height:50%;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.dg span::after{content:var(--d,"0");position:absolute;left:0;width:100%;height:200%;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue','Helvetica Neue',Arial,sans-serif;font-size:var(--dfs);font-weight:400;letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums;color:transparent;background:linear-gradient(180deg,#faf7f1 0%,#e6e1d8 55%,#c8c2b7 100%);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 3px 5px rgba(0,0,0,.5));transform:scaleX(.92) translateY(-.015em)}
+.dg span::after{content:var(--d,"0");position:absolute;left:0;width:100%;height:200%;display:flex;align-items:center;justify-content:center;font-family:-apple-system,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif;font-size:var(--dfs);font-weight:600;letter-spacing:0;line-height:1;font-variant-numeric:tabular-nums;color:transparent;background:linear-gradient(180deg,#f6f2e9 0%,#e7e2d8 62%,#d9d3c8 100%);-webkit-background-clip:text;background-clip:text;text-shadow:none;filter:none;transform:translateY(-.008em)}
 .h-t{top:0;z-index:2}
 .h-b{top:50%;z-index:2}
 .h-t::after{top:0}
 .h-b::after{top:-100%}
-.f-f{top:0;z-index:4;transform-origin:50% 100%;background:linear-gradient(180deg,#2c2a27,#211f1d);display:none;will-change:transform}
-.f-b{top:50%;z-index:3;transform-origin:50% 0%;background:linear-gradient(180deg,#131110,#0d0c0b);display:none;will-change:transform}
+.f-f{top:0;z-index:4;transform-origin:50% 100%;background:linear-gradient(180deg,#282520,#1e1c18);display:none;will-change:transform;box-shadow:0 2px 0 #060504}
+.f-b{top:50%;z-index:3;transform-origin:50% 0%;background:linear-gradient(180deg,#161411,#100e0c);display:none;will-change:transform;box-shadow:0 -2px 0 #060504}
 .f-f::after{top:0}
 .f-b::after{top:-100%}
 .f-f::before,.f-b::before{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none}
-.f-f.run{display:flex;animation:fdown .3s cubic-bezier(.4,.08,.55,.98) forwards}
-.f-b.run{display:flex;animation:fup .3s cubic-bezier(.4,.08,.55,.98) both}
+.f-f.run{display:flex;animation:fdown .3s cubic-bezier(.58,.01,.82,.36) forwards}
+.f-b.run{display:flex;animation:fup .3s cubic-bezier(.58,.01,.82,.36) both}
 .f-f.run::before{animation:fshade .3s cubic-bezier(.4,0,.55,1) forwards}
 .f-b.run::before{animation:fshade2 .3s cubic-bezier(.4,0,.55,1) forwards}
 @keyframes fdown{from{transform:rotateX(0)}to{transform:rotateX(-180deg)}}
 @keyframes fup{from{transform:rotateX(180deg)}to{transform:rotateX(0)}}
-@keyframes fshade{0%{opacity:0}35%{opacity:.09}65%{opacity:.26}100%{opacity:.34}}
-@keyframes fshade2{0%{opacity:.34}35%{opacity:.26}65%{opacity:.09}100%{opacity:0}}
+@keyframes fshade{0%{opacity:0}25%{opacity:.05}50%{opacity:.14}75%{opacity:.3}100%{opacity:.48}}
+@keyframes fshade2{0%{opacity:.48}30%{opacity:.28}60%{opacity:.11}100%{opacity:0}}
 .dg.fast .f-f.run{animation-duration:.12s}
 .dg.fast .f-b.run{animation-duration:.12s}
 .dg.fast .f-f.run::before{animation-duration:.12s}
@@ -311,7 +312,7 @@ if(fast)u.classList.add('fast');else u.classList.remove('fast');
 void u.offsetWidth;
 ff.classList.add('run');
 fb.classList.add('run');
-if(sndOn&&!fast)click();
+if(sndOn&&!fast)setTimeout(click,215);
 var card=u.closest('.card');
 if(card&&fast===false&&u._casc){card.classList.add('snap');setTimeout(function(){card.classList.remove('snap');},140);}
 }
